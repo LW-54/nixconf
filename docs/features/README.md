@@ -8,7 +8,7 @@ Reusable system configurations, applications, desktop environments, development 
 
 - **Declared as**: `feature.<name>` in any flake-parts module under `modules/features/`
 - **Primitive definition**: [`primitives/feature/default.nix`](../../primitives/feature/default.nix)
-- **Instances**: 34
+- **Instances**: 36
 
 ## Option Schema (`feature.<name>`)
 
@@ -65,9 +65,11 @@ Smallest declaration in the repository, [`modules/features/fonts.nix`](../../mod
 | [`noctalia`](noctalia.md) | Noctalia shell environment, status bar, app launcher, and wallpaper manager. | [`noctalia`](../modules/noctalia.md) (module) | [`modules/features/noctalia.nix`](../../modules/features/noctalia.nix) | [More →](noctalia.md) |
 | [`ntfy`](ntfy.md) | Self-hosted push notification server (ntfy) with declarative admin credentials, metrics, probes, and Alertmanager wiring. | [`ntfy`](../modules/ntfy.md) (module) | [`modules/features/ntfy.nix`](../../modules/features/ntfy.nix) | [More →](ntfy.md) |
 | [`perf-monitor`](perf-monitor.md) | Continuous Nixconf CI, Nix evaluation, binary cache latency, and cache-isolation monitoring exported to VictoriaMetrics and Grafana. | [`perf-monitor`](../modules/perf-monitor.md) (module) | [`modules/features/perf-monitor.nix`](../../modules/features/perf-monitor.nix) | [More →](perf-monitor.md) |
+| [`rex`](rex.md) | Rex persistent terminal multiplexer, login server with Tailscale Serve remote access, and CLI tooling. | [`rex`](../modules/rex.md) (module) | [`modules/features/rex.nix`](../../modules/features/rex.nix) | [More →](rex.md) |
 | [`snapshot`](snapshot.md) | Atomic local Btrfs read-only snapshots paired with deduplicated restic off-site host snapshots and manual CLI triggers. | [`snapshot`](../modules/snapshot.md) (module) | [`modules/features/snapshot.nix`](../../modules/features/snapshot.nix) | [More →](snapshot.md) |
 | [`ssh`](ssh.md) | OpenSSH server daemon hardening, authorized key distribution, and master SSH key agent shell. | [`ssh`](../modules/ssh.md) (module), [`master-ssh`](../devshells.md#master-ssh) (devShell) | [`modules/features/ssh.nix`](../../modules/features/ssh.nix) | [More →](ssh.md) |
 | [`tack`](tack.md) | Flake input pinning and lockfile orchestration tool. | [`tack`](../modules/tack.md) (module) | [`modules/features/tack.nix`](../../modules/features/tack.nix) | [More →](tack.md) |
+| [`tailscale`](tailscale.md) | Tailscale WireGuard mesh VPN daemon, firewall rules, and persistent node identity. | [`tailscale`](../modules/tailscale.md) (module) | [`modules/features/tailscale.nix`](../../modules/features/tailscale.nix) | [More →](tailscale.md) |
 | [`ttyd`](ttyd.md) | Web terminal server bridging browser sessions to persistent tmux-backed system shells via ttyd. | [`ttyd`](../modules/ttyd.md) (module) | [`modules/features/ttyd.nix`](../../modules/features/ttyd.nix) | [More →](ttyd.md) |
 | [`uchiyomi`](uchiyomi.md) | Self-hosted manga, manhwa, and webtoon server, reader, and downloader stack. | [`uchiyomi`](../modules/uchiyomi.md) (module) | [`modules/features/uchiyomi.nix`](../../modules/features/uchiyomi.nix) | [More →](uchiyomi.md) |
 | [`user`](user.md) | Normal user account helper functions and querying utilities. | — | [`modules/features/user.nix`](../../modules/features/user.nix) | [More →](user.md) |

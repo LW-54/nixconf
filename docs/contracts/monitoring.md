@@ -37,8 +37,10 @@ flowchart LR
     urn__nixconf__ast__module__perf_monitor["nixosModule/perf-monitor"]:::defaultNode
     urn__nixconf__ast__module__rclone["nixosModule/rclone"]:::defaultNode
     urn__nixconf__ast__module__restic["nixosModule/restic"]:::defaultNode
+    urn__nixconf__ast__module__rex["nixosModule/rex"]:::defaultNode
     urn__nixconf__ast__module__snapshot["nixosModule/snapshot"]:::defaultNode
     urn__nixconf__ast__module__ssh["nixosModule/ssh"]:::defaultNode
+    urn__nixconf__ast__module__tailscale["nixosModule/tailscale"]:::defaultNode
     urn__nixconf__ast__module__ttyd["nixosModule/ttyd"]:::defaultNode
     urn__nixconf__ast__module__uchiyomi["nixosModule/uchiyomi"]:::defaultNode
     urn__nixconf__ast__module__vaultwarden["nixosModule/vaultwarden"]:::defaultNode
@@ -117,9 +119,11 @@ flowchart LR
     urn__nixconf__onto__feature__noctalia("noctalia"):::featureNode
     urn__nixconf__onto__feature__ntfy("ntfy"):::featureNode
     urn__nixconf__onto__feature__perf_monitor("perf-monitor"):::featureNode
+    urn__nixconf__onto__feature__rex("rex"):::featureNode
     urn__nixconf__onto__feature__snapshot("snapshot"):::featureNode
     urn__nixconf__onto__feature__ssh("ssh"):::featureNode
     urn__nixconf__onto__feature__tack("tack"):::featureNode
+    urn__nixconf__onto__feature__tailscale("tailscale"):::featureNode
     urn__nixconf__onto__feature__ttyd("ttyd"):::featureNode
     urn__nixconf__onto__feature__uchiyomi("uchiyomi"):::featureNode
     urn__nixconf__onto__feature__vaultwarden("vaultwarden"):::featureNode
@@ -328,6 +332,14 @@ flowchart LR
     urn__nixconf__ast__module__restic -.->|writes| urn__nixconf__ast__option__monitoring_logs
     urn__nixconf__ast__module__restic -.->|writes| urn__nixconf__ast__option__monitoring_rules
     urn__nixconf__ast__module__restic -.->|writes| urn__nixconf__ast__option__monitoring_watchedUnits
+    urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__alloy
+    urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__cgroups
+    urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__impermanence
+    urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__monitoring_dashboards
+    urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__monitoring_logs
+    urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__monitoring_rules
+    urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__monitoring_services
+    urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__monitoring_watchedUnits
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__cgroups
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__grafana
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__impermanence
@@ -343,6 +355,14 @@ flowchart LR
     urn__nixconf__ast__module__ssh -.->|writes| urn__nixconf__ast__option__monitoring_rules
     urn__nixconf__ast__module__ssh -.->|writes| urn__nixconf__ast__option__monitoring_services
     urn__nixconf__ast__module__ssh -.->|writes| urn__nixconf__ast__option__monitoring_watchedUnits
+    urn__nixconf__ast__module__tailscale -.->|flowsTo| urn__nixconf__ast__module__alloy
+    urn__nixconf__ast__module__tailscale -.->|flowsTo| urn__nixconf__ast__module__cgroups
+    urn__nixconf__ast__module__tailscale -.->|flowsTo| urn__nixconf__ast__module__impermanence
+    urn__nixconf__ast__module__tailscale -.->|writes| urn__nixconf__ast__option__monitoring_dashboards
+    urn__nixconf__ast__module__tailscale -.->|writes| urn__nixconf__ast__option__monitoring_logs
+    urn__nixconf__ast__module__tailscale -.->|writes| urn__nixconf__ast__option__monitoring_rules
+    urn__nixconf__ast__module__tailscale -.->|writes| urn__nixconf__ast__option__monitoring_services
+    urn__nixconf__ast__module__tailscale -.->|writes| urn__nixconf__ast__option__monitoring_watchedUnits
     urn__nixconf__ast__module__ttyd -.->|flowsTo| urn__nixconf__ast__module__caddy
     urn__nixconf__ast__module__ttyd -.->|flowsTo| urn__nixconf__ast__module__cgroups
     urn__nixconf__ast__module__ttyd -.->|flowsTo| urn__nixconf__ast__module__grafana
@@ -550,7 +570,9 @@ flowchart LR
     urn__nixconf__eval__configuration__x240 -->|imports| urn__nixconf__ast__module__nix
     urn__nixconf__eval__configuration__x240 -->|imports| urn__nixconf__ast__module__rclone
     urn__nixconf__eval__configuration__x240 -->|imports| urn__nixconf__ast__module__restic
+    urn__nixconf__eval__configuration__x240 -->|imports| urn__nixconf__ast__module__rex
     urn__nixconf__eval__configuration__x240 -->|imports| urn__nixconf__ast__module__ssh
+    urn__nixconf__eval__configuration__x240 -->|imports| urn__nixconf__ast__module__tailscale
     urn__nixconf__eval__configuration__x240 -->|imports| urn__nixconf__ast__module__x240_desktop
     urn__nixconf__eval__configuration__x240 -->|imports| urn__nixconf__ast__module__x240_disk
     urn__nixconf__eval__configuration__x240 -->|imports| urn__nixconf__ast__module__x240_hardware
@@ -646,6 +668,10 @@ flowchart LR
     urn__nixconf__onto__feature__perf_monitor -->|outputs| urn__nixconf__ast__module__perf_monitor
     urn__nixconf__onto__feature__perf_monitor -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__perf_monitor -.->|consumes| urn__nixconf__onto__contract__resources
+    urn__nixconf__onto__feature__rex -->|outputs| urn__nixconf__ast__module__rex
+    urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__monitoring
+    urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__persistence
+    urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__resources
     urn__nixconf__onto__feature__snapshot -->|outputs| urn__nixconf__ast__module__snapshot
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__persistence
@@ -658,6 +684,10 @@ flowchart LR
     urn__nixconf__onto__feature__ssh -.->|consumes| urn__nixconf__onto__contract__persistence
     urn__nixconf__onto__feature__ssh -.->|consumes| urn__nixconf__onto__contract__resources
     urn__nixconf__onto__feature__ssh -.->|consumes| urn__nixconf__onto__contract__secrets
+    urn__nixconf__onto__feature__tailscale -->|outputs| urn__nixconf__ast__module__tailscale
+    urn__nixconf__onto__feature__tailscale -.->|consumes| urn__nixconf__onto__contract__monitoring
+    urn__nixconf__onto__feature__tailscale -.->|consumes| urn__nixconf__onto__contract__persistence
+    urn__nixconf__onto__feature__tailscale -.->|consumes| urn__nixconf__onto__contract__resources
     urn__nixconf__onto__feature__ttyd -->|outputs| urn__nixconf__ast__module__ttyd
     urn__nixconf__onto__feature__ttyd -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__ttyd -.->|consumes| urn__nixconf__onto__contract__resources
@@ -746,8 +776,10 @@ flowchart LR
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__micro
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__nix
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__noctalia
+    urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__rex
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__ssh
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__tack
+    urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__tailscale
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__vivaldi
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__vscode
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__wifi_eduroam
@@ -848,8 +880,10 @@ flowchart LR
     click urn__nixconf__ast__module__perf_monitor href "../modules/perf-monitor.md" "perf-monitor"
     click urn__nixconf__ast__module__rclone href "../modules/rclone.md" "rclone"
     click urn__nixconf__ast__module__restic href "../modules/restic.md" "restic"
+    click urn__nixconf__ast__module__rex href "../modules/rex.md" "rex"
     click urn__nixconf__ast__module__snapshot href "../modules/snapshot.md" "snapshot"
     click urn__nixconf__ast__module__ssh href "../modules/ssh.md" "ssh"
+    click urn__nixconf__ast__module__tailscale href "../modules/tailscale.md" "tailscale"
     click urn__nixconf__ast__module__ttyd href "../modules/ttyd.md" "ttyd"
     click urn__nixconf__ast__module__uchiyomi href "../modules/uchiyomi.md" "uchiyomi"
     click urn__nixconf__ast__module__vaultwarden href "../modules/vaultwarden.md" "vaultwarden"
@@ -928,9 +962,11 @@ flowchart LR
     click urn__nixconf__onto__feature__noctalia href "../features/noctalia.md" "noctalia"
     click urn__nixconf__onto__feature__ntfy href "../features/ntfy.md" "ntfy"
     click urn__nixconf__onto__feature__perf_monitor href "../features/perf-monitor.md" "perf-monitor"
+    click urn__nixconf__onto__feature__rex href "../features/rex.md" "rex"
     click urn__nixconf__onto__feature__snapshot href "../features/snapshot.md" "snapshot"
     click urn__nixconf__onto__feature__ssh href "../features/ssh.md" "ssh"
     click urn__nixconf__onto__feature__tack href "../features/tack.md" "tack"
+    click urn__nixconf__onto__feature__tailscale href "../features/tailscale.md" "tailscale"
     click urn__nixconf__onto__feature__ttyd href "../features/ttyd.md" "ttyd"
     click urn__nixconf__onto__feature__uchiyomi href "../features/uchiyomi.md" "uchiyomi"
     click urn__nixconf__onto__feature__vaultwarden href "../features/vaultwarden.md" "vaultwarden"
@@ -1062,10 +1098,10 @@ config = {
 ```nix
 # modules/hosts/x240/system.nix
 ...
-50: monitoring.agent = {
-51: metricsUrl = "https://vm.adje.app/api/v1/write";
-52: logsUrl = "https://vlogs.adje.app/insert/loki/api/v1/push";
-53: bearerTokenFile = config.secrets.files.telemetry-ingest-token.path;
+52: monitoring.agent = {
+53: metricsUrl = "https://vm.adje.app/api/v1/write";
+54: logsUrl = "https://vlogs.adje.app/insert/loki/api/v1/push";
+55: bearerTokenFile = config.secrets.files.telemetry-ingest-token.path;
 ...
 ```
 
@@ -1391,6 +1427,24 @@ config = {
 
 
 <details>
+<summary><code><a href="../features/rex.md">rex</a></code></summary>
+
+**Configures options**: `monitoring.dashboards`, `monitoring.logs`, `monitoring.rules`, `monitoring.services`, `monitoring.watchedUnits`
+
+```nix
+# modules/features/rex.nix
+...
+209: (self.lib.monitoring.mkConfig {
+210: inherit config cfg;
+211: name = "rex";
+212: })
+...
+```
+
+</details>
+
+
+<details>
 <summary><code><a href="../features/snapshot.md">snapshot</a></code></summary>
 
 **Configures options**: `monitoring.logs`, `monitoring.rules`, `monitoring.watchedUnits`
@@ -1422,6 +1476,24 @@ config = {
 211: watchedUnits = ["sshd.service"];
 212: logs.journal.units = ["sshd.service"];
 213: services.sshd.units = ["sshd.service"];
+...
+```
+
+</details>
+
+
+<details>
+<summary><code><a href="../features/tailscale.md">tailscale</a></code></summary>
+
+**Configures options**: `monitoring.dashboards`, `monitoring.logs`, `monitoring.rules`, `monitoring.services`, `monitoring.watchedUnits`
+
+```nix
+# modules/features/tailscale.nix
+...
+113: (self.lib.monitoring.mkConfig {
+114: inherit config cfg;
+115: name = "tailscale";
+116: })
 ...
 ```
 

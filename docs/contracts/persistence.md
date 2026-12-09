@@ -36,8 +36,10 @@ flowchart LR
     urn__nixconf__ast__module__ntfy["nixosModule/ntfy"]:::defaultNode
     urn__nixconf__ast__module__rclone["nixosModule/rclone"]:::defaultNode
     urn__nixconf__ast__module__restic["nixosModule/restic"]:::defaultNode
+    urn__nixconf__ast__module__rex["nixosModule/rex"]:::defaultNode
     urn__nixconf__ast__module__snapshot["nixosModule/snapshot"]:::defaultNode
     urn__nixconf__ast__module__ssh["nixosModule/ssh"]:::defaultNode
+    urn__nixconf__ast__module__tailscale["nixosModule/tailscale"]:::defaultNode
     urn__nixconf__ast__module__uchiyomi["nixosModule/uchiyomi"]:::defaultNode
     urn__nixconf__ast__module__vaultwarden["nixosModule/vaultwarden"]:::defaultNode
     urn__nixconf__ast__module__vivaldi["nixosModule/vivaldi"]:::defaultNode
@@ -84,8 +86,10 @@ flowchart LR
     urn__nixconf__onto__feature__nix("nix"):::featureNode
     urn__nixconf__onto__feature__noctalia("noctalia"):::featureNode
     urn__nixconf__onto__feature__ntfy("ntfy"):::featureNode
+    urn__nixconf__onto__feature__rex("rex"):::featureNode
     urn__nixconf__onto__feature__snapshot("snapshot"):::featureNode
     urn__nixconf__onto__feature__ssh("ssh"):::featureNode
+    urn__nixconf__onto__feature__tailscale("tailscale"):::featureNode
     urn__nixconf__onto__feature__uchiyomi("uchiyomi"):::featureNode
     urn__nixconf__onto__feature__vaultwarden("vaultwarden"):::featureNode
     urn__nixconf__onto__feature__vivaldi("vivaldi"):::featureNode
@@ -203,6 +207,9 @@ flowchart LR
     urn__nixconf__ast__module__restic -.->|flowsTo| urn__nixconf__ast__module__impermanence
     urn__nixconf__ast__module__restic -.->|flowsTo| urn__nixconf__ast__module__rclone
     urn__nixconf__ast__module__restic -.->|writes| urn__nixconf__ast__option__persistence_directories
+    urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__alloy
+    urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__impermanence
+    urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__persistence_users
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__grafana
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__impermanence
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__rclone
@@ -211,6 +218,9 @@ flowchart LR
     urn__nixconf__ast__module__ssh -.->|flowsTo| urn__nixconf__ast__module__grafana
     urn__nixconf__ast__module__ssh -.->|flowsTo| urn__nixconf__ast__module__impermanence
     urn__nixconf__ast__module__ssh -.->|writes| urn__nixconf__ast__option__persistence_files
+    urn__nixconf__ast__module__tailscale -.->|flowsTo| urn__nixconf__ast__module__alloy
+    urn__nixconf__ast__module__tailscale -.->|flowsTo| urn__nixconf__ast__module__impermanence
+    urn__nixconf__ast__module__tailscale -.->|writes| urn__nixconf__ast__option__persistence_directories
     urn__nixconf__ast__module__uchiyomi -.->|flowsTo| urn__nixconf__ast__module__caddy
     urn__nixconf__ast__module__uchiyomi -.->|flowsTo| urn__nixconf__ast__module__grafana
     urn__nixconf__ast__module__uchiyomi -.->|flowsTo| urn__nixconf__ast__module__impermanence
@@ -308,6 +318,10 @@ flowchart LR
     urn__nixconf__onto__feature__ntfy -.->|consumes| urn__nixconf__onto__contract__resources
     urn__nixconf__onto__feature__ntfy -.->|consumes| urn__nixconf__onto__contract__reverse_proxy
     urn__nixconf__onto__feature__ntfy -.->|consumes| urn__nixconf__onto__contract__secrets
+    urn__nixconf__onto__feature__rex -->|outputs| urn__nixconf__ast__module__rex
+    urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__monitoring
+    urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__persistence
+    urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__resources
     urn__nixconf__onto__feature__snapshot -->|outputs| urn__nixconf__ast__module__snapshot
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__persistence
@@ -320,6 +334,10 @@ flowchart LR
     urn__nixconf__onto__feature__ssh -.->|consumes| urn__nixconf__onto__contract__persistence
     urn__nixconf__onto__feature__ssh -.->|consumes| urn__nixconf__onto__contract__resources
     urn__nixconf__onto__feature__ssh -.->|consumes| urn__nixconf__onto__contract__secrets
+    urn__nixconf__onto__feature__tailscale -->|outputs| urn__nixconf__ast__module__tailscale
+    urn__nixconf__onto__feature__tailscale -.->|consumes| urn__nixconf__onto__contract__monitoring
+    urn__nixconf__onto__feature__tailscale -.->|consumes| urn__nixconf__onto__contract__persistence
+    urn__nixconf__onto__feature__tailscale -.->|consumes| urn__nixconf__onto__contract__resources
     urn__nixconf__onto__feature__uchiyomi -->|outputs| urn__nixconf__ast__module__uchiyomi
     urn__nixconf__onto__feature__uchiyomi -.->|consumes| urn__nixconf__onto__contract__backup
     urn__nixconf__onto__feature__uchiyomi -.->|consumes| urn__nixconf__onto__contract__monitoring
@@ -375,7 +393,9 @@ flowchart LR
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__labwc
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__nix
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__noctalia
+    urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__rex
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__ssh
+    urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__tailscale
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__vivaldi
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__vscode
     urn__nixconf__onto__host__x240 -->|imports| urn__nixconf__onto__feature__zed
@@ -464,8 +484,10 @@ flowchart LR
     click urn__nixconf__ast__module__ntfy href "../modules/ntfy.md" "ntfy"
     click urn__nixconf__ast__module__rclone href "../modules/rclone.md" "rclone"
     click urn__nixconf__ast__module__restic href "../modules/restic.md" "restic"
+    click urn__nixconf__ast__module__rex href "../modules/rex.md" "rex"
     click urn__nixconf__ast__module__snapshot href "../modules/snapshot.md" "snapshot"
     click urn__nixconf__ast__module__ssh href "../modules/ssh.md" "ssh"
+    click urn__nixconf__ast__module__tailscale href "../modules/tailscale.md" "tailscale"
     click urn__nixconf__ast__module__uchiyomi href "../modules/uchiyomi.md" "uchiyomi"
     click urn__nixconf__ast__module__vaultwarden href "../modules/vaultwarden.md" "vaultwarden"
     click urn__nixconf__ast__module__vivaldi href "../modules/vivaldi.md" "vivaldi"
@@ -512,8 +534,10 @@ flowchart LR
     click urn__nixconf__onto__feature__nix href "../features/nix.md" "nix"
     click urn__nixconf__onto__feature__noctalia href "../features/noctalia.md" "noctalia"
     click urn__nixconf__onto__feature__ntfy href "../features/ntfy.md" "ntfy"
+    click urn__nixconf__onto__feature__rex href "../features/rex.md" "rex"
     click urn__nixconf__onto__feature__snapshot href "../features/snapshot.md" "snapshot"
     click urn__nixconf__onto__feature__ssh href "../features/ssh.md" "ssh"
+    click urn__nixconf__onto__feature__tailscale href "../features/tailscale.md" "tailscale"
     click urn__nixconf__onto__feature__uchiyomi href "../features/uchiyomi.md" "uchiyomi"
     click urn__nixconf__onto__feature__vaultwarden href "../features/vaultwarden.md" "vaultwarden"
     click urn__nixconf__onto__feature__vivaldi href "../features/vivaldi.md" "vivaldi"
@@ -912,6 +936,28 @@ config = {
 
 
 <details>
+<summary><code><a href="../features/rex.md">rex</a></code></summary>
+
+**Configures options**: `persistence.users`
+
+```nix
+# modules/features/rex.nix
+...
+142: persistence.users = lib.mkIf ((config.persistence.enable or false) && cfg.user != "root") {
+143: ${cfg.user}.data.directories = [
+144: ".local/state/rex"
+145: ".config/rex"
+...
+166: !((config.persistence.enable or false) && cfg.user != "root")
+...
+167: || builtins.elem ".local/state/rex" config.persistence.users.${cfg.user}.data.directories;
+...
+```
+
+</details>
+
+
+<details>
 <summary><code><a href="../features/snapshot.md">snapshot</a></code></summary>
 
 **Configures options**: `persistence.directories`
@@ -935,6 +981,25 @@ config = {
 # modules/features/ssh.nix
 ...
 199: persistence.files = lib.mkIf (config.persistence ? enable && config.persistence.enable) [
+...
+```
+
+</details>
+
+
+<details>
+<summary><code><a href="../features/tailscale.md">tailscale</a></code></summary>
+
+**Configures options**: `persistence.directories`
+
+```nix
+# modules/features/tailscale.nix
+...
+64: persistence.directories = lib.mkIf (config.persistence.enable or false) [
+...
+89: !(config.persistence.enable or false)
+...
+90: || builtins.elem "/var/lib/tailscale" config.persistence.directories;
 ...
 ```
 

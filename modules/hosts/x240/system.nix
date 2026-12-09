@@ -21,6 +21,8 @@
         self.nixosModules.tack
         self.nixosModules.bw
         self.nixosModules.ssh
+        self.nixosModules.tailscale
+        self.nixosModules.rex
         self.nixosModules.docker
         self.nixosModules.micro
         self.nixosModules.agy

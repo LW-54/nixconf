@@ -58,12 +58,14 @@ Every NixOS module exported on `flake.nixosModules`.
 | [`resources`](resources.md) | contract [`resources`](../contracts/resources.md) | Declarative compute tiering, cgroups v2 limits, OOM ordering, power-aware throttling, local disk volumes, and remote storage budgets. | [More →](resources.md) |
 | [`restic`](restic.md) | implementation [`restic`](../implementations/restic.md) | Multi-provider restic backup implementation backed by rclone storage slices, per-provider schedules/retention, and boot-time most-recent auto-restore. | [More →](restic.md) |
 | [`reverse-proxy`](reverse-proxy.md) | contract [`reverse-proxy`](../contracts/reverse-proxy.md) | Declarative HTTP/TLS reverse proxy virtual host ingress and routing management. | [More →](reverse-proxy.md) |
+| [`rex`](rex.md) | feature [`rex`](../features/rex.md) | Rex persistent terminal multiplexer, login server with Tailscale Serve remote access, and CLI tooling. | [More →](rex.md) |
 | [`secrets`](secrets.md) | contract [`secrets`](../contracts/secrets.md) | Declarative encrypted secrets provisioning, filesystem mounting, and permission management. | [More →](secrets.md) |
 | [`snapshot`](snapshot.md) | feature [`snapshot`](../features/snapshot.md) | Atomic local Btrfs read-only snapshots paired with deduplicated restic off-site host snapshots and manual CLI triggers. | [More →](snapshot.md) |
 | [`sops`](sops.md) | implementation [`sops`](../implementations/sops.md) | Declarative encrypted secrets provisioning using SOPS and age keys. | [More →](sops.md) |
 | [`ssh`](ssh.md) | feature [`ssh`](../features/ssh.md) | OpenSSH server daemon hardening, authorized key distribution, and master SSH key agent shell. | [More →](ssh.md) |
 | [`storage`](storage.md) | contract [`storage`](../contracts/storage.md) | Declarative multi-provider storage contract separating open driver definitions, logical providers, host/shared slices, and mount requests. | [More →](storage.md) |
 | [`tack`](tack.md) | feature [`tack`](../features/tack.md) | Flake input pinning and lockfile orchestration tool. | [More →](tack.md) |
+| [`tailscale`](tailscale.md) | feature [`tailscale`](../features/tailscale.md) | Tailscale WireGuard mesh VPN daemon, firewall rules, and persistent node identity. | [More →](tailscale.md) |
 | [`testing`](testing.md) | — | Exported NixOS module 'testing'. | [More →](testing.md) |
 | [`ttyd`](ttyd.md) | feature [`ttyd`](../features/ttyd.md) | Web terminal server bridging browser sessions to persistent tmux-backed system shells via ttyd. | [More →](ttyd.md) |
 | [`uchiyomi`](uchiyomi.md) | feature [`uchiyomi`](../features/uchiyomi.md) | Self-hosted manga, manhwa, and webtoon server, reader, and downloader stack. | [More →](uchiyomi.md) |

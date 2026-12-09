@@ -11,6 +11,7 @@
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "noctalia": "github:noctalia-dev/noctalia",
+    "rex": "https://pkgs.superlogical.com/rex/nix/stable.tar.gz",
     "sops-nix": "github:Mic92/sops-nix",
     "systems": "github:nix-systems/default",
     "tack": "github:manic-systems/tack",
@@ -103,6 +104,12 @@
     "rev": "f63f1656169d85e015ccd8ab1a9851df2686ab1d",
     "narHash": "sha256-3tIAfOwOlX6OchJoqwJgu5q4i0ZXCdiIzP4xxCdmnFU=",
     "lastModified": 1793885392
+  },
+  "rex": {
+    "type": "tarball",
+    "url": "https://pkgs.superlogical.com/rex/nix/stable/1.0.1.tar.gz",
+    "narHash": "sha256-XsMHbwTwIsvGv53ffvOh1uXjt6u3FiDJWQxrCCQEXO0=",
+    "lastModified": 1796316660
   },
   "sops-nix": {
     "type": "github",

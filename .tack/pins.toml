@@ -95,3 +95,6 @@ url = "github:manic-systems/tack"
 
 [inputs.flake-schemas]
 url = "github:DeterminateSystems/flake-schemas"
+
+[inputs.rex]
+url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz"
