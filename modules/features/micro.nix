@@ -36,7 +36,28 @@ _: let
       nativeBuildInputs = [pkgs.makeWrapper];
       postBuild = ''
         wrapProgram "$out/bin/micro" \
-          --set-default MICRO_CONFIG_HOME "${configDir}"
+          --run '
+            if [ -z "''${MICRO_CONFIG_HOME:-}" ]; then
+              if [ -n "''${XDG_CONFIG_HOME:-}" ]; then
+                _micro_cfg="''${XDG_CONFIG_HOME}/micro"
+              elif [ -n "''${HOME:-}" ]; then
+                _micro_cfg="''${HOME}/.config/micro"
+              else
+                _micro_cfg="''${TMPDIR:-/tmp}/micro-$(${pkgs.coreutils}/bin/id -u)"
+              fi
+              if ! ${pkgs.coreutils}/bin/mkdir -p "$_micro_cfg/backups" "$_micro_cfg/buffers" 2>/dev/null || [ ! -w "$_micro_cfg" ]; then
+                _micro_cfg="''${TMPDIR:-/tmp}/micro-$(${pkgs.coreutils}/bin/id -u)"
+                ${pkgs.coreutils}/bin/mkdir -p "$_micro_cfg/backups" "$_micro_cfg/buffers"
+              fi
+              ${pkgs.coreutils}/bin/ln -sfn "${configDir}/settings.json" "$_micro_cfg/settings.json"
+              ${
+          if bindings != {}
+          then ''${pkgs.coreutils}/bin/ln -sfn "${configDir}/bindings.json" "$_micro_cfg/bindings.json"''
+          else ""
+        }
+              export MICRO_CONFIG_HOME="$_micro_cfg"
+            fi
+          '
       '';
     })
     // {
