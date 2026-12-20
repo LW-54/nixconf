@@ -142,9 +142,11 @@ flowchart LR
     urn__nixconf__onto__feature__nix("nix"):::featureNode
     urn__nixconf__onto__feature__ntfy("ntfy"):::featureNode
     urn__nixconf__onto__feature__perf_monitor("perf-monitor"):::featureNode
+    urn__nixconf__onto__feature__rex("rex"):::featureNode
     urn__nixconf__onto__feature__snapshot("snapshot"):::featureNode
     urn__nixconf__onto__feature__ssh("ssh"):::featureNode
     urn__nixconf__onto__feature__tack("tack"):::featureNode
+    urn__nixconf__onto__feature__tailscale("tailscale"):::featureNode
     urn__nixconf__onto__feature__ttyd("ttyd"):::featureNode
     urn__nixconf__onto__feature__uchiyomi("uchiyomi"):::featureNode
     urn__nixconf__onto__feature__vaultwarden("vaultwarden"):::featureNode
@@ -508,6 +510,7 @@ flowchart LR
     urn__nixconf__ast__module__restic -.->|writes| urn__nixconf__ast__option__storage_activeSlices
     urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__alloy
     urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__cgroups
+    urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__grafana
     urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__impermanence
     urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__monitoring_dashboards
     urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__monitoring_logs
@@ -546,6 +549,7 @@ flowchart LR
     urn__nixconf__ast__module__ssh -.->|writes| urn__nixconf__ast__option__secrets_files
     urn__nixconf__ast__module__tailscale -.->|flowsTo| urn__nixconf__ast__module__alloy
     urn__nixconf__ast__module__tailscale -.->|flowsTo| urn__nixconf__ast__module__cgroups
+    urn__nixconf__ast__module__tailscale -.->|flowsTo| urn__nixconf__ast__module__grafana
     urn__nixconf__ast__module__tailscale -.->|flowsTo| urn__nixconf__ast__module__impermanence
     urn__nixconf__ast__module__tailscale -.->|writes| urn__nixconf__ast__option__monitoring_dashboards
     urn__nixconf__ast__module__tailscale -.->|writes| urn__nixconf__ast__option__monitoring_logs
@@ -681,10 +685,12 @@ flowchart LR
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__perf_monitor
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__rclone
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__restic
+    urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__rex
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__snapshot
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__sops
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__ssh
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__tack
+    urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__tailscale
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__ttyd
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__uchiyomi
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__vaultwarden
@@ -790,6 +796,9 @@ flowchart LR
     urn__nixconf__onto__feature__perf_monitor -->|outputs| urn__nixconf__ast__module__perf_monitor
     urn__nixconf__onto__feature__perf_monitor -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__perf_monitor -.->|consumes| urn__nixconf__onto__contract__resources
+    urn__nixconf__onto__feature__rex -->|outputs| urn__nixconf__ast__module__rex
+    urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__monitoring
+    urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__resources
     urn__nixconf__onto__feature__snapshot -->|outputs| urn__nixconf__ast__module__snapshot
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__resources
@@ -798,6 +807,9 @@ flowchart LR
     urn__nixconf__onto__feature__ssh -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__ssh -.->|consumes| urn__nixconf__onto__contract__resources
     urn__nixconf__onto__feature__tack -->|outputs| urn__nixconf__ast__module__tack
+    urn__nixconf__onto__feature__tailscale -->|outputs| urn__nixconf__ast__module__tailscale
+    urn__nixconf__onto__feature__tailscale -.->|consumes| urn__nixconf__onto__contract__monitoring
+    urn__nixconf__onto__feature__tailscale -.->|consumes| urn__nixconf__onto__contract__resources
     urn__nixconf__onto__feature__ttyd -->|outputs| urn__nixconf__ast__module__ttyd
     urn__nixconf__onto__feature__ttyd -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__ttyd -.->|consumes| urn__nixconf__onto__contract__resources
@@ -832,9 +844,11 @@ flowchart LR
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__nix
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ntfy
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__perf_monitor
+    urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__rex
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__snapshot
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ssh
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__tack
+    urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__tailscale
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ttyd
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__uchiyomi
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__vaultwarden
@@ -1008,9 +1022,11 @@ flowchart LR
     click urn__nixconf__onto__feature__nix href "../features/nix.md" "nix"
     click urn__nixconf__onto__feature__ntfy href "../features/ntfy.md" "ntfy"
     click urn__nixconf__onto__feature__perf_monitor href "../features/perf-monitor.md" "perf-monitor"
+    click urn__nixconf__onto__feature__rex href "../features/rex.md" "rex"
     click urn__nixconf__onto__feature__snapshot href "../features/snapshot.md" "snapshot"
     click urn__nixconf__onto__feature__ssh href "../features/ssh.md" "ssh"
     click urn__nixconf__onto__feature__tack href "../features/tack.md" "tack"
+    click urn__nixconf__onto__feature__tailscale href "../features/tailscale.md" "tailscale"
     click urn__nixconf__onto__feature__ttyd href "../features/ttyd.md" "ttyd"
     click urn__nixconf__onto__feature__uchiyomi href "../features/uchiyomi.md" "uchiyomi"
     click urn__nixconf__onto__feature__vaultwarden href "../features/vaultwarden.md" "vaultwarden"
@@ -1076,9 +1092,11 @@ The following system and desktop features are imported by `astrolabe`:
 | [`nix`](../features/nix.md) | Nix package manager daemon settings, binary caches, garbage collection, and nix-ld. | [`nix`](../modules/nix.md) (module) | [More →](../features/nix.md) |
 | [`ntfy`](../features/ntfy.md) | Self-hosted push notification server (ntfy) with declarative admin credentials, metrics, probes, and Alertmanager wiring. | [`ntfy`](../modules/ntfy.md) (module) | [More →](../features/ntfy.md) |
 | [`perf-monitor`](../features/perf-monitor.md) | Continuous Nixconf CI, Nix evaluation, binary cache latency, and cache-isolation monitoring exported to VictoriaMetrics and Grafana. | [`perf-monitor`](../modules/perf-monitor.md) (module) | [More →](../features/perf-monitor.md) |
+| [`rex`](../features/rex.md) | Rex persistent terminal multiplexer, login server with Tailscale Serve remote access, and CLI tooling. | [`rex`](../modules/rex.md) (module) | [More →](../features/rex.md) |
 | [`snapshot`](../features/snapshot.md) | Atomic local Btrfs read-only snapshots paired with deduplicated restic off-site host snapshots and manual CLI triggers. | [`snapshot`](../modules/snapshot.md) (module) | [More →](../features/snapshot.md) |
 | [`ssh`](../features/ssh.md) | OpenSSH server daemon hardening, authorized key distribution, and master SSH key agent shell. | [`ssh`](../modules/ssh.md) (module) | [More →](../features/ssh.md) |
 | [`tack`](../features/tack.md) | Flake input pinning and lockfile orchestration tool. | [`tack`](../modules/tack.md) (module) | [More →](../features/tack.md) |
+| [`tailscale`](../features/tailscale.md) | Tailscale WireGuard mesh VPN daemon, firewall rules, and persistent node identity. | [`tailscale`](../modules/tailscale.md) (module) | [More →](../features/tailscale.md) |
 | [`ttyd`](../features/ttyd.md) | Web terminal server bridging browser sessions to persistent tmux-backed system shells via ttyd. | [`ttyd`](../modules/ttyd.md) (module) | [More →](../features/ttyd.md) |
 | [`uchiyomi`](../features/uchiyomi.md) | Self-hosted manga, manhwa, and webtoon server, reader, and downloader stack. | [`uchiyomi`](../modules/uchiyomi.md) (module) | [More →](../features/uchiyomi.md) |
 | [`vaultwarden`](../features/vaultwarden.md) | Self-hosted Bitwarden compatible password manager server. | [`vaultwarden`](../modules/vaultwarden.md) (module) | [More →](../features/vaultwarden.md) |
@@ -1194,6 +1212,8 @@ astrolabe-system = {pkgs, ...}: {
     self.nixosModules.locale
     self.nixosModules.direnv
     self.nixosModules.ssh
+    self.nixosModules.tailscale
+    self.nixosModules.rex
     self.nixosModules.git
     self.nixosModules.tack
     self.nixosModules.bw
@@ -1270,6 +1290,7 @@ State preserved across reboots by fulfilling the [`persistence`](../contracts/pe
 ├── [dir]  /var/lib/nixconf-backup/
 ├── [dir]  /var/lib/nixos/
 ├── [dir]  /var/lib/systemd/coredump/
+├── [dir]  /var/lib/tailscale/
 ├── [dir]  /var/lib/uchiyomi/
 ├── [dir]  /var/log/
 ├── [file] /etc/machine-id
@@ -1285,8 +1306,10 @@ State preserved across reboots by fulfilling the [`persistence`](../contracts/pe
 
 /persist/users/lw/data
 ├── [dir]  ~lw/.config/Bitwarden CLI/
+├── [dir]  ~lw/.config/rex/
 ├── [dir]  ~lw/.gemini/
 ├── [dir]  ~lw/.local/share/direnv/
+├── [dir]  ~lw/.local/state/rex/
 ├── [dir]  ~lw/.ssh/
 ├── [dir]  ~lw/Documents/
 ├── [dir]  ~lw/Downloads/
@@ -1307,11 +1330,11 @@ Workload tiering, OOM protection, and capacity policies enforced via [`resources
 
 | Tier (`Slice`) | Policy | On Battery | Assigned Units |
 | :--- | :--- | :--- | :--- |
-| `critical.slice` | CPU:500, IO:500, MemMin:5%, MemLow:15%, OOM:avoid, Score:-500 | — | `authelia-main.service`, `caddy.service`, `lldap.service`, `sshd.service`, `vaultwarden.service` |
+| `critical.slice` | CPU:500, IO:500, MemMin:5%, MemLow:15%, OOM:avoid, Score:-500 | — | `authelia-main.service`, `caddy.service`, `lldap.service`, `sshd.service`, `tailscaled.service`, `vaultwarden.service` |
 | `system.slice` | CPU:300, IO:300, MemLow:5%, OOM:avoid | — | — |
 | `agent.slice` | CPU:120, IO:120, MemHigh:60%, MemMax:78%, OOMKill:75%, Score:100 | — | `agy-remote-control.service` |
 | `machine.slice` | CPU:100, IO:100, OOMKill:80% | — | — |
-| `standard.slice` | CPU:100, IO:100, MemHigh:75%, OOMKill:80%, Score:0 | — | `agy-hub.service`, `alertmanager.service`, `alloy.service`, `atticd.service`, `copyparty.service`, `grafana.service`, `mnt-storage-copyparty.mount`, `mnt-storage-gdrive.mount`, `mnt-storage-uchiyomi.mount`, `ntfy-sh.service`, `ttyd-web.service`, `victorialogs.service`, `victoriametrics.service`, `vmalert-logs.service`, `vmalert-metrics.service` |
+| `standard.slice` | CPU:100, IO:100, MemHigh:75%, OOMKill:80%, Score:0 | — | `agy-hub.service`, `alertmanager.service`, `alloy.service`, `atticd.service`, `copyparty.service`, `grafana.service`, `mnt-storage-copyparty.mount`, `mnt-storage-gdrive.mount`, `mnt-storage-uchiyomi.mount`, `ntfy-sh.service`, `rex-login-server.service`, `ttyd-web.service`, `victorialogs.service`, `victoriametrics.service`, `vmalert-logs.service`, `vmalert-metrics.service` |
 | `user.slice` | CPU:100, IO:100 | — | — |
 | `media.slice` | CPU:60, IO:60, MemHigh:45%, MemMax:55%, OOMKill:50%, Score:200 | — | `podman-uchiyomi-flaresolverr.service`, `podman-uchiyomi-suwayomi.service`, `podman-uchiyomi.service` |
 | `background.slice` | CPU:20, IO:20, MemHigh:80%, OOMKill:60%, Score:500 | — | `cachix-watch-store-agent.service`, `host-snapshot-gdrive.service`, `host-snapshot-hbox.service`, `nix-daemon.service`, `nix-gc.service`, `nix-optimise.service`, `nixconf-ci-metrics.service`, `nixconf-eval-metrics.service`, `nixconf-storage-scan.service`, `resources-storage-budgets.service`, `restic-backups-agy-gdrive-host.service`, `restic-backups-agy-hbox-host.service`, `restic-backups-authelia-gdrive-host.service`, `restic-backups-authelia-hbox-host.service`, `restic-backups-copyparty-gdrive-host.service`, `restic-backups-copyparty-hbox-host.service`, `restic-backups-grafana-gdrive-host.service`, `restic-backups-grafana-hbox-host.service`, `restic-backups-lldap-gdrive-host.service`, `restic-backups-lldap-hbox-host.service`, `restic-backups-telemetry-gdrive-host.service`, `restic-backups-telemetry-hbox-host.service`, `restic-backups-uchiyomi-gdrive-host.service`, `restic-backups-uchiyomi-hbox-host.service`, `restic-backups-vaultwarden-b2-shared.service`, `restic-backups-vaultwarden-gdrive-shared.service`, `restic-backups-vaultwarden-hbox-shared.service` |
@@ -1355,7 +1378,7 @@ config = {
   monitoring.dashboards = { auth-security = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Authentication & Security"; }; backups = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Backups & Snapshots"; }; capacity-analytics = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Capacity, Right-Sizing & Operations"; }; containers = { enable = true; folder = "03 · Services"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Containers & OCI"; }; fleet-overview = { enable = true; folder = "00 · Overview"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Fleet Command Center"; }; host-hardware = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Host & Hardware"; }; ingress = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Ingress & Edge"; }; logs-explorer = { enable = true; folder = "01 · Investigate"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Logs Explorer"; }; /* ... +10 more */ };
   monitoring.exporters = { blackbox = { enable = false; }; cadvisor = { dockerOnly = false; enable = true; }; extraBlocks = {}; process = { enable = true; }; unix = { collectors = [ /* 19 items */ ]; enable = true; setCollectors = []; textfileDirectory = "/var/lib/alloy/textfile"; }; };
   monitoring.extraGrafanaSettings = { users = { home_page = "/d/nixconf-fleet-overview"; }; };
-  monitoring.logs = { files = {}; journal = { enable = true; labels = {}; maxAge = "12h"; stages = []; units = [ /* 50 items */ ]; }; };
+  monitoring.logs = { files = {}; journal = { enable = true; labels = {}; maxAge = "12h"; stages = []; units = [ /* 52 items */ ]; }; };
   monitoring.rules = { authelia = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 1 items */ ]; }; authelia-logs = { backend = "logs"; enable = true; interval = "1m"; rules = [ /* 1 items */ ]; }; caddy = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 2 items */ ]; }; disk = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 2 items */ ]; }; host = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 3 items */ ]; }; nixconf-perf = { backend = "metrics"; enable = true; interval = "5m"; rules = [ /* 7 items */ ]; }; operations-recording = { backend = "logs"; enable = true; interval = "5m"; rules = [ /* 6 items */ ]; }; persistence = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 1 items */ ]; }; /* ... +6 more */ };
 };
 ```

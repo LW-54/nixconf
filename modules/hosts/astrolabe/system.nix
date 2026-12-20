@@ -11,6 +11,8 @@
         self.nixosModules.locale
         self.nixosModules.direnv
         self.nixosModules.ssh
+        self.nixosModules.tailscale
+        self.nixosModules.rex
         self.nixosModules.git
         self.nixosModules.tack
         self.nixosModules.bw

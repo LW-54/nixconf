@@ -208,6 +208,7 @@ flowchart LR
     urn__nixconf__ast__module__restic -.->|flowsTo| urn__nixconf__ast__module__rclone
     urn__nixconf__ast__module__restic -.->|writes| urn__nixconf__ast__option__persistence_directories
     urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__alloy
+    urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__grafana
     urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__impermanence
     urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__persistence_users
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__grafana
@@ -219,6 +220,7 @@ flowchart LR
     urn__nixconf__ast__module__ssh -.->|flowsTo| urn__nixconf__ast__module__impermanence
     urn__nixconf__ast__module__ssh -.->|writes| urn__nixconf__ast__option__persistence_files
     urn__nixconf__ast__module__tailscale -.->|flowsTo| urn__nixconf__ast__module__alloy
+    urn__nixconf__ast__module__tailscale -.->|flowsTo| urn__nixconf__ast__module__grafana
     urn__nixconf__ast__module__tailscale -.->|flowsTo| urn__nixconf__ast__module__impermanence
     urn__nixconf__ast__module__tailscale -.->|writes| urn__nixconf__ast__option__persistence_directories
     urn__nixconf__ast__module__uchiyomi -.->|flowsTo| urn__nixconf__ast__module__caddy
@@ -369,8 +371,10 @@ flowchart LR
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__direnv
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__nix
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ntfy
+    urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__rex
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__snapshot
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ssh
+    urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__tailscale
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__uchiyomi
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__vaultwarden
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__implementation__authelia
