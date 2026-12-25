@@ -125,6 +125,7 @@ flowchart LR
     urn__nixconf__onto__feature__ntfy("ntfy"):::featureNode
     urn__nixconf__onto__feature__perf_monitor("perf-monitor"):::featureNode
     urn__nixconf__onto__feature__rex("rex"):::featureNode
+    urn__nixconf__onto__feature__romm("romm"):::featureNode
     urn__nixconf__onto__feature__snapshot("snapshot"):::featureNode
     urn__nixconf__onto__feature__ssh("ssh"):::featureNode
     urn__nixconf__onto__feature__tack("tack"):::featureNode
@@ -530,6 +531,11 @@ flowchart LR
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__persistence
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__resources
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__monitoring
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__persistence
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__resources
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__reverse_proxy
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__secrets
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__persistence
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__resources
@@ -579,6 +585,7 @@ flowchart LR
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ntfy
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__perf_monitor
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__rex
+    urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__romm
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__snapshot
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ssh
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__tack
@@ -785,6 +792,7 @@ flowchart LR
     click urn__nixconf__onto__feature__ntfy href "ntfy.md" "ntfy"
     click urn__nixconf__onto__feature__perf_monitor href "perf-monitor.md" "perf-monitor"
     click urn__nixconf__onto__feature__rex href "rex.md" "rex"
+    click urn__nixconf__onto__feature__romm href "romm.md" "romm"
     click urn__nixconf__onto__feature__snapshot href "snapshot.md" "snapshot"
     click urn__nixconf__onto__feature__ssh href "ssh.md" "ssh"
     click urn__nixconf__onto__feature__tack href "tack.md" "tack"

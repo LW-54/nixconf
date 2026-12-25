@@ -13,6 +13,7 @@
         self.nixosModules.agy
         self.nixosModules.agy-hub
         self.nixosModules.uchiyomi
+        self.nixosModules.romm
         self.nixosModules.copyparty
         self.nixosModules.attic
         self.nixosModules.perf-monitor

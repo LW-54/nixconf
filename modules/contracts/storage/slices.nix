@@ -22,6 +22,17 @@
         samba = true;
       };
     };
+    romm = {
+      kind = "direct";
+      scope = "shared";
+      provider = "hbox";
+      path = "romm";
+      protocols = {
+        ssh = true;
+        webdav = true;
+        samba = true;
+      };
+    };
     hbox-backup-host = {
       kind = "direct";
       scope = "per-host";

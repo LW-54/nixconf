@@ -52,6 +52,7 @@ flowchart LR
     urn__nixconf__ast__module__rclone["nixosModule/rclone"]:::defaultNode
     urn__nixconf__ast__module__restic["nixosModule/restic"]:::defaultNode
     urn__nixconf__ast__module__rex["nixosModule/rex"]:::defaultNode
+    urn__nixconf__ast__module__romm["nixosModule/romm"]:::defaultNode
     urn__nixconf__ast__module__snapshot["nixosModule/snapshot"]:::defaultNode
     urn__nixconf__ast__module__sops["nixosModule/sops"]:::defaultNode
     urn__nixconf__ast__module__ssh["nixosModule/ssh"]:::defaultNode
@@ -143,6 +144,7 @@ flowchart LR
     urn__nixconf__onto__feature__ntfy("ntfy"):::featureNode
     urn__nixconf__onto__feature__perf_monitor("perf-monitor"):::featureNode
     urn__nixconf__onto__feature__rex("rex"):::featureNode
+    urn__nixconf__onto__feature__romm("romm"):::featureNode
     urn__nixconf__onto__feature__snapshot("snapshot"):::featureNode
     urn__nixconf__onto__feature__ssh("ssh"):::featureNode
     urn__nixconf__onto__feature__tack("tack"):::featureNode
@@ -519,6 +521,33 @@ flowchart LR
     urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__monitoring_watchedUnits
     urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__persistence_users
     urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__resources_units
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__caddy
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__cgroups
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__grafana
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__impermanence
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__rclone
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__restic
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__sops
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__backup_enable
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__backup_exclude
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__backup_paths
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__backup_units
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_dashboards
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_exporters
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_logs
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_probes
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_rules
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_services
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_watchedUnits
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__persistence_directories
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__persistence_files
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__resources_units
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__reverse_proxy_hosts
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__reverse_proxy_ports
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__secrets_files
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__secrets_templates
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__storage_enable
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__storage_mounts
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__cgroups
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__grafana
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__impermanence
@@ -686,6 +715,7 @@ flowchart LR
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__rclone
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__restic
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__rex
+    urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__romm
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__snapshot
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__sops
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__ssh
@@ -799,6 +829,10 @@ flowchart LR
     urn__nixconf__onto__feature__rex -->|outputs| urn__nixconf__ast__module__rex
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__resources
+    urn__nixconf__onto__feature__romm -->|outputs| urn__nixconf__ast__module__romm
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__monitoring
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__resources
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__reverse_proxy
     urn__nixconf__onto__feature__snapshot -->|outputs| urn__nixconf__ast__module__snapshot
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__resources
@@ -845,6 +879,7 @@ flowchart LR
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ntfy
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__perf_monitor
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__rex
+    urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__romm
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__snapshot
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ssh
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__tack
@@ -932,6 +967,7 @@ flowchart LR
     click urn__nixconf__ast__module__rclone href "../modules/rclone.md" "rclone"
     click urn__nixconf__ast__module__restic href "../modules/restic.md" "restic"
     click urn__nixconf__ast__module__rex href "../modules/rex.md" "rex"
+    click urn__nixconf__ast__module__romm href "../modules/romm.md" "romm"
     click urn__nixconf__ast__module__snapshot href "../modules/snapshot.md" "snapshot"
     click urn__nixconf__ast__module__sops href "../modules/sops.md" "sops"
     click urn__nixconf__ast__module__ssh href "../modules/ssh.md" "ssh"
@@ -1023,6 +1059,7 @@ flowchart LR
     click urn__nixconf__onto__feature__ntfy href "../features/ntfy.md" "ntfy"
     click urn__nixconf__onto__feature__perf_monitor href "../features/perf-monitor.md" "perf-monitor"
     click urn__nixconf__onto__feature__rex href "../features/rex.md" "rex"
+    click urn__nixconf__onto__feature__romm href "../features/romm.md" "romm"
     click urn__nixconf__onto__feature__snapshot href "../features/snapshot.md" "snapshot"
     click urn__nixconf__onto__feature__ssh href "../features/ssh.md" "ssh"
     click urn__nixconf__onto__feature__tack href "../features/tack.md" "tack"
@@ -1093,6 +1130,7 @@ The following system and desktop features are imported by `astrolabe`:
 | [`ntfy`](../features/ntfy.md) | Self-hosted push notification server (ntfy) with declarative admin credentials, metrics, probes, and Alertmanager wiring. | [`ntfy`](../modules/ntfy.md) (module) | [More →](../features/ntfy.md) |
 | [`perf-monitor`](../features/perf-monitor.md) | Continuous Nixconf CI, Nix evaluation, binary cache latency, and cache-isolation monitoring exported to VictoriaMetrics and Grafana. | [`perf-monitor`](../modules/perf-monitor.md) (module) | [More →](../features/perf-monitor.md) |
 | [`rex`](../features/rex.md) | Rex persistent terminal multiplexer, login server with Tailscale Serve remote access, and CLI tooling. | [`rex`](../modules/rex.md) (module) | [More →](../features/rex.md) |
+| [`romm`](../features/romm.md) | Self-hosted retro game library manager, browser emulator (EmulatorJS), and cross-device save sync server via RomM. | [`romm`](../modules/romm.md) (module) | [More →](../features/romm.md) |
 | [`snapshot`](../features/snapshot.md) | Atomic local Btrfs read-only snapshots paired with deduplicated restic off-site host snapshots and manual CLI triggers. | [`snapshot`](../modules/snapshot.md) (module) | [More →](../features/snapshot.md) |
 | [`ssh`](../features/ssh.md) | OpenSSH server daemon hardening, authorized key distribution, and master SSH key agent shell. | [`ssh`](../modules/ssh.md) (module) | [More →](../features/ssh.md) |
 | [`tack`](../features/tack.md) | Flake input pinning and lockfile orchestration tool. | [`tack`](../modules/tack.md) (module) | [More →](../features/tack.md) |
@@ -1183,6 +1221,7 @@ astrolabe-services = {...}: {
     self.nixosModules.agy
     self.nixosModules.agy-hub
     self.nixosModules.uchiyomi
+    self.nixosModules.romm
     self.nixosModules.copyparty
     self.nixosModules.attic
     self.nixosModules.perf-monitor
@@ -1274,6 +1313,8 @@ State preserved across reboots by fulfilling the [`persistence`](../contracts/pe
 ├── [dir]  /var/cache/restic-backups-grafana-hbox-host/
 ├── [dir]  /var/cache/restic-backups-lldap-gdrive-host/
 ├── [dir]  /var/cache/restic-backups-lldap-hbox-host/
+├── [dir]  /var/cache/restic-backups-romm-gdrive-host/
+├── [dir]  /var/cache/restic-backups-romm-hbox-host/
 ├── [dir]  /var/cache/restic-backups-telemetry-gdrive-host/
 ├── [dir]  /var/cache/restic-backups-telemetry-hbox-host/
 ├── [dir]  /var/cache/restic-backups-uchiyomi-gdrive-host/
@@ -1289,6 +1330,7 @@ State preserved across reboots by fulfilling the [`persistence`](../contracts/pe
 ├── [dir]  /var/lib/grafana/
 ├── [dir]  /var/lib/nixconf-backup/
 ├── [dir]  /var/lib/nixos/
+├── [dir]  /var/lib/romm/
 ├── [dir]  /var/lib/systemd/coredump/
 ├── [dir]  /var/lib/tailscale/
 ├── [dir]  /var/lib/uchiyomi/
@@ -1334,10 +1376,10 @@ Workload tiering, OOM protection, and capacity policies enforced via [`resources
 | `system.slice` | CPU:300, IO:300, MemLow:5%, OOM:avoid | — | — |
 | `agent.slice` | CPU:120, IO:120, MemHigh:60%, MemMax:78%, OOMKill:75%, Score:100 | — | `agy-remote-control.service` |
 | `machine.slice` | CPU:100, IO:100, OOMKill:80% | — | — |
-| `standard.slice` | CPU:100, IO:100, MemHigh:75%, OOMKill:80%, Score:0 | — | `agy-hub.service`, `alertmanager.service`, `alloy.service`, `atticd.service`, `copyparty.service`, `grafana.service`, `mnt-storage-copyparty.mount`, `mnt-storage-gdrive.mount`, `mnt-storage-uchiyomi.mount`, `ntfy-sh.service`, `rex-login-server.service`, `ttyd-web.service`, `victorialogs.service`, `victoriametrics.service`, `vmalert-logs.service`, `vmalert-metrics.service` |
+| `standard.slice` | CPU:100, IO:100, MemHigh:75%, OOMKill:80%, Score:0 | — | `agy-hub.service`, `alertmanager.service`, `alloy.service`, `atticd.service`, `copyparty.service`, `grafana.service`, `mnt-storage-copyparty.mount`, `mnt-storage-gdrive.mount`, `mnt-storage-romm.mount`, `mnt-storage-uchiyomi.mount`, `ntfy-sh.service`, `rex-login-server.service`, `ttyd-web.service`, `victorialogs.service`, `victoriametrics.service`, `vmalert-logs.service`, `vmalert-metrics.service` |
 | `user.slice` | CPU:100, IO:100 | — | — |
-| `media.slice` | CPU:60, IO:60, MemHigh:45%, MemMax:55%, OOMKill:50%, Score:200 | — | `podman-uchiyomi-flaresolverr.service`, `podman-uchiyomi-suwayomi.service`, `podman-uchiyomi.service` |
-| `background.slice` | CPU:20, IO:20, MemHigh:80%, OOMKill:60%, Score:500 | — | `cachix-watch-store-agent.service`, `host-snapshot-gdrive.service`, `host-snapshot-hbox.service`, `nix-daemon.service`, `nix-gc.service`, `nix-optimise.service`, `nixconf-ci-metrics.service`, `nixconf-eval-metrics.service`, `nixconf-storage-scan.service`, `resources-storage-budgets.service`, `restic-backups-agy-gdrive-host.service`, `restic-backups-agy-hbox-host.service`, `restic-backups-authelia-gdrive-host.service`, `restic-backups-authelia-hbox-host.service`, `restic-backups-copyparty-gdrive-host.service`, `restic-backups-copyparty-hbox-host.service`, `restic-backups-grafana-gdrive-host.service`, `restic-backups-grafana-hbox-host.service`, `restic-backups-lldap-gdrive-host.service`, `restic-backups-lldap-hbox-host.service`, `restic-backups-telemetry-gdrive-host.service`, `restic-backups-telemetry-hbox-host.service`, `restic-backups-uchiyomi-gdrive-host.service`, `restic-backups-uchiyomi-hbox-host.service`, `restic-backups-vaultwarden-b2-shared.service`, `restic-backups-vaultwarden-gdrive-shared.service`, `restic-backups-vaultwarden-hbox-shared.service` |
+| `media.slice` | CPU:60, IO:60, MemHigh:45%, MemMax:55%, OOMKill:50%, Score:200 | — | `podman-romm-db.service`, `podman-romm.service`, `podman-uchiyomi-flaresolverr.service`, `podman-uchiyomi-suwayomi.service`, `podman-uchiyomi.service` |
+| `background.slice` | CPU:20, IO:20, MemHigh:80%, OOMKill:60%, Score:500 | — | `cachix-watch-store-agent.service`, `host-snapshot-gdrive.service`, `host-snapshot-hbox.service`, `nix-daemon.service`, `nix-gc.service`, `nix-optimise.service`, `nixconf-ci-metrics.service`, `nixconf-eval-metrics.service`, `nixconf-storage-scan.service`, `resources-storage-budgets.service`, `restic-backups-agy-gdrive-host.service`, `restic-backups-agy-hbox-host.service`, `restic-backups-authelia-gdrive-host.service`, `restic-backups-authelia-hbox-host.service`, `restic-backups-copyparty-gdrive-host.service`, `restic-backups-copyparty-hbox-host.service`, `restic-backups-grafana-gdrive-host.service`, `restic-backups-grafana-hbox-host.service`, `restic-backups-lldap-gdrive-host.service`, `restic-backups-lldap-hbox-host.service`, `restic-backups-romm-gdrive-host.service`, `restic-backups-romm-hbox-host.service`, `restic-backups-telemetry-gdrive-host.service`, `restic-backups-telemetry-hbox-host.service`, `restic-backups-uchiyomi-gdrive-host.service`, `restic-backups-uchiyomi-hbox-host.service`, `restic-backups-vaultwarden-b2-shared.service`, `restic-backups-vaultwarden-gdrive-shared.service`, `restic-backups-vaultwarden-hbox-shared.service` |
 
 ### Local Disk Volumes
 
@@ -1362,6 +1404,7 @@ Workload tiering, OOM protection, and capacity policies enforced via [`resources
 | `gdrive-backup-host` | `100G` | `80%` | `24h` |
 | `hbox-backup-host` | `200G` | `85%` | `12h` |
 | `hbox-backup-shared` | `100G` | `85%` | `12h` |
+| `romm` | `250G` | `80%` | `6h` |
 | `uchiyomi` | `250G` | `80%` | `6h` |
 
 ## Consumed Contracts
@@ -1378,7 +1421,7 @@ config = {
   monitoring.dashboards = { auth-security = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Authentication & Security"; }; backups = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Backups & Snapshots"; }; capacity-analytics = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Capacity, Right-Sizing & Operations"; }; containers = { enable = true; folder = "03 · Services"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Containers & OCI"; }; fleet-overview = { enable = true; folder = "00 · Overview"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Fleet Command Center"; }; host-hardware = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Host & Hardware"; }; ingress = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Ingress & Edge"; }; logs-explorer = { enable = true; folder = "01 · Investigate"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Logs Explorer"; }; /* ... +10 more */ };
   monitoring.exporters = { blackbox = { enable = false; }; cadvisor = { dockerOnly = false; enable = true; }; extraBlocks = {}; process = { enable = true; }; unix = { collectors = [ /* 19 items */ ]; enable = true; setCollectors = []; textfileDirectory = "/var/lib/alloy/textfile"; }; };
   monitoring.extraGrafanaSettings = { users = { home_page = "/d/nixconf-fleet-overview"; }; };
-  monitoring.logs = { files = {}; journal = { enable = true; labels = {}; maxAge = "12h"; stages = []; units = [ /* 52 items */ ]; }; };
+  monitoring.logs = { files = {}; journal = { enable = true; labels = {}; maxAge = "12h"; stages = []; units = [ /* 57 items */ ]; }; };
   monitoring.rules = { authelia = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 1 items */ ]; }; authelia-logs = { backend = "logs"; enable = true; interval = "1m"; rules = [ /* 1 items */ ]; }; caddy = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 2 items */ ]; }; disk = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 2 items */ ]; }; host = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 3 items */ ]; }; nixconf-perf = { backend = "metrics"; enable = true; interval = "5m"; rules = [ /* 7 items */ ]; }; operations-recording = { backend = "logs"; enable = true; interval = "5m"; rules = [ /* 6 items */ ]; }; persistence = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 1 items */ ]; }; /* ... +6 more */ };
 };
 ```
@@ -1398,12 +1441,14 @@ config = {
 ...
 6: services.uchiyomi-server.resources.tier = "media";
 ...
-7: services.agy-remote-control.resources.tier = "agent";
+7: services.romm-server.resources.tier = "media";
 ...
-9: resources = {
-10: profile = "server";
-11: # Kill highest-swap non-critical cgroup before zram saturation causes a host-wide page-cache thrashing livelock.
-12: oom = {
+8: services.agy-remote-control.resources.tier = "agent";
+...
+10: resources = {
+11: profile = "server";
+12: # Kill highest-swap non-critical cgroup before zram saturation causes a host-wide page-cache thrashing livelock.
+13: oom = {
 ...
 ```
 
@@ -1418,7 +1463,7 @@ config = {
 ```nix
 # modules/hosts/astrolabe/services.nix
 ...
-22: reverse-proxy.domain = "adje.app";
+23: reverse-proxy.domain = "adje.app";
 ...
 ```
 

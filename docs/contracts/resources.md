@@ -36,6 +36,7 @@ flowchart LR
     urn__nixconf__ast__module__rclone["nixosModule/rclone"]:::defaultNode
     urn__nixconf__ast__module__restic["nixosModule/restic"]:::defaultNode
     urn__nixconf__ast__module__rex["nixosModule/rex"]:::defaultNode
+    urn__nixconf__ast__module__romm["nixosModule/romm"]:::defaultNode
     urn__nixconf__ast__module__snapshot["nixosModule/snapshot"]:::defaultNode
     urn__nixconf__ast__module__ssh["nixosModule/ssh"]:::defaultNode
     urn__nixconf__ast__module__tailscale["nixosModule/tailscale"]:::defaultNode
@@ -114,6 +115,7 @@ flowchart LR
     urn__nixconf__onto__feature__ntfy("ntfy"):::featureNode
     urn__nixconf__onto__feature__perf_monitor("perf-monitor"):::featureNode
     urn__nixconf__onto__feature__rex("rex"):::featureNode
+    urn__nixconf__onto__feature__romm("romm"):::featureNode
     urn__nixconf__onto__feature__snapshot("snapshot"):::featureNode
     urn__nixconf__onto__feature__ssh("ssh"):::featureNode
     urn__nixconf__onto__feature__tack("tack"):::featureNode
@@ -250,6 +252,12 @@ flowchart LR
     urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__cgroups
     urn__nixconf__ast__module__rex -.->|flowsTo| urn__nixconf__ast__module__grafana
     urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__resources_units
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__caddy
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__cgroups
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__grafana
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__rclone
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__restic
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__resources_units
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__cgroups
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__grafana
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__rclone
@@ -316,6 +324,7 @@ flowchart LR
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__rclone
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__restic
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__rex
+    urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__romm
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__snapshot
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__ssh
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__tailscale
@@ -427,6 +436,14 @@ flowchart LR
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__persistence
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__resources
+    urn__nixconf__onto__feature__romm -->|outputs| urn__nixconf__ast__module__romm
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__backup
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__monitoring
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__persistence
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__resources
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__reverse_proxy
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__secrets
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__storage
     urn__nixconf__onto__feature__snapshot -->|outputs| urn__nixconf__ast__module__snapshot
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__persistence
@@ -488,6 +505,7 @@ flowchart LR
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ntfy
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__perf_monitor
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__rex
+    urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__romm
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__snapshot
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ssh
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__tack
@@ -635,6 +653,7 @@ flowchart LR
     click urn__nixconf__ast__module__rclone href "../modules/rclone.md" "rclone"
     click urn__nixconf__ast__module__restic href "../modules/restic.md" "restic"
     click urn__nixconf__ast__module__rex href "../modules/rex.md" "rex"
+    click urn__nixconf__ast__module__romm href "../modules/romm.md" "romm"
     click urn__nixconf__ast__module__snapshot href "../modules/snapshot.md" "snapshot"
     click urn__nixconf__ast__module__ssh href "../modules/ssh.md" "ssh"
     click urn__nixconf__ast__module__tailscale href "../modules/tailscale.md" "tailscale"
@@ -713,6 +732,7 @@ flowchart LR
     click urn__nixconf__onto__feature__ntfy href "../features/ntfy.md" "ntfy"
     click urn__nixconf__onto__feature__perf_monitor href "../features/perf-monitor.md" "perf-monitor"
     click urn__nixconf__onto__feature__rex href "../features/rex.md" "rex"
+    click urn__nixconf__onto__feature__romm href "../features/romm.md" "romm"
     click urn__nixconf__onto__feature__snapshot href "../features/snapshot.md" "snapshot"
     click urn__nixconf__onto__feature__ssh href "../features/ssh.md" "ssh"
     click urn__nixconf__onto__feature__tack href "../features/tack.md" "tack"
@@ -831,12 +851,14 @@ Modules and instances configuring options under the `resources` contract capabil
 ...
 6: services.uchiyomi-server.resources.tier = "media";
 ...
-7: services.agy-remote-control.resources.tier = "agent";
+7: services.romm-server.resources.tier = "media";
 ...
-9: resources = {
-10: profile = "server";
-11: # Kill highest-swap non-critical cgroup before zram saturation causes a host-wide page-cache thrashing livelock.
-12: oom = {
+8: services.agy-remote-control.resources.tier = "agent";
+...
+10: resources = {
+11: profile = "server";
+12: # Kill highest-swap non-critical cgroup before zram saturation causes a host-wide page-cache thrashing livelock.
+13: oom = {
 ...
 ```
 
@@ -1121,6 +1143,27 @@ config = {
 # modules/features/rex.nix
 ...
 213: (self.lib.resources.mkConfig {inherit config cfg;})
+...
+```
+
+</details>
+
+
+<details>
+<summary><code><a href="../features/romm.md">romm</a></code></summary>
+
+**Configures options**: `resources.units`
+
+```nix
+# modules/features/romm.nix
+...
+35: cgroupParentOpts = lib.optionals ((config.resources.enable or false) && cfg.resources.enable) [
+...
+36: "--cgroup-parent=${self.lib.resources.sliceName cfg.resources.tier}"
+...
+91: description = "Host directory storing scraped cover art and metadata resources.";
+...
+454: (self.lib.resources.mkConfig {inherit config cfg;})
 ...
 ```
 

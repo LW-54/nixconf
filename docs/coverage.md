@@ -7,21 +7,21 @@ Automated quality and completeness audit tracking documentation health across pr
 ## Health Overview
 
 > [!TIP]
-> **Documentation Health**: **100.0%** — All 214 audited architectural entities are fully documented with descriptions, docstrings, and type specifications.
+> **Documentation Health**: **100.0%** — All 215 audited architectural entities are fully documented with descriptions, docstrings, and type specifications.
 
 
 | Metric | Value | Description |
 | :--- | :--- | :--- |
 | **Overall Health Score** | `100.0%` | Percentage of audited entities satisfying documentation completeness criteria. |
-| **Total Audited Items** | `214` | Combined count of primitives, exported library functions/symbols, and schema options. |
-| **Fully Documented** | `214` | Entities with valid, non-placeholder descriptions and type signatures. |
+| **Total Audited Items** | `215` | Combined count of primitives, exported library functions/symbols, and schema options. |
+| **Fully Documented** | `215` | Entities with valid, non-placeholder descriptions and type signatures. |
 | **Audit Warnings** | `0` | Entities requiring docstrings, option descriptions, or type signatures. |
 
 ## Category Breakdown
 
 | Subsystem | Documented | Total | Health | Warnings |
 | :--- | :--- | :--- | :--- | :--- |
-| **Primitives (Hosts, Features, Contracts, Libs)** | 88 | 88 | `100.0%` | ✅ None |
+| **Primitives (Hosts, Features, Contracts, Libs)** | 89 | 89 | `100.0%` | ✅ None |
 | **Library Symbols & Functions** | 87 | 87 | `100.0%` | ✅ None |
 | **Primitive Schema Options** | 39 | 39 | `100.0%` | ✅ None |
 

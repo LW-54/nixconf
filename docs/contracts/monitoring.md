@@ -38,6 +38,7 @@ flowchart LR
     urn__nixconf__ast__module__rclone["nixosModule/rclone"]:::defaultNode
     urn__nixconf__ast__module__restic["nixosModule/restic"]:::defaultNode
     urn__nixconf__ast__module__rex["nixosModule/rex"]:::defaultNode
+    urn__nixconf__ast__module__romm["nixosModule/romm"]:::defaultNode
     urn__nixconf__ast__module__snapshot["nixosModule/snapshot"]:::defaultNode
     urn__nixconf__ast__module__ssh["nixosModule/ssh"]:::defaultNode
     urn__nixconf__ast__module__tailscale["nixosModule/tailscale"]:::defaultNode
@@ -120,6 +121,7 @@ flowchart LR
     urn__nixconf__onto__feature__ntfy("ntfy"):::featureNode
     urn__nixconf__onto__feature__perf_monitor("perf-monitor"):::featureNode
     urn__nixconf__onto__feature__rex("rex"):::featureNode
+    urn__nixconf__onto__feature__romm("romm"):::featureNode
     urn__nixconf__onto__feature__snapshot("snapshot"):::featureNode
     urn__nixconf__onto__feature__ssh("ssh"):::featureNode
     urn__nixconf__onto__feature__tack("tack"):::featureNode
@@ -341,6 +343,19 @@ flowchart LR
     urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__monitoring_rules
     urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__monitoring_services
     urn__nixconf__ast__module__rex -.->|writes| urn__nixconf__ast__option__monitoring_watchedUnits
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__caddy
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__cgroups
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__grafana
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__impermanence
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__rclone
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__restic
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_dashboards
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_exporters
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_logs
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_probes
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_rules
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_services
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_watchedUnits
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__cgroups
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__grafana
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__impermanence
@@ -558,6 +573,7 @@ flowchart LR
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__rclone
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__restic
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__rex
+    urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__romm
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__snapshot
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__ssh
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__tailscale
@@ -676,6 +692,14 @@ flowchart LR
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__persistence
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__resources
+    urn__nixconf__onto__feature__romm -->|outputs| urn__nixconf__ast__module__romm
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__backup
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__monitoring
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__persistence
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__resources
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__reverse_proxy
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__secrets
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__storage
     urn__nixconf__onto__feature__snapshot -->|outputs| urn__nixconf__ast__module__snapshot
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__persistence
@@ -737,6 +761,7 @@ flowchart LR
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ntfy
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__perf_monitor
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__rex
+    urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__romm
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__snapshot
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ssh
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__tack
@@ -887,6 +912,7 @@ flowchart LR
     click urn__nixconf__ast__module__rclone href "../modules/rclone.md" "rclone"
     click urn__nixconf__ast__module__restic href "../modules/restic.md" "restic"
     click urn__nixconf__ast__module__rex href "../modules/rex.md" "rex"
+    click urn__nixconf__ast__module__romm href "../modules/romm.md" "romm"
     click urn__nixconf__ast__module__snapshot href "../modules/snapshot.md" "snapshot"
     click urn__nixconf__ast__module__ssh href "../modules/ssh.md" "ssh"
     click urn__nixconf__ast__module__tailscale href "../modules/tailscale.md" "tailscale"
@@ -969,6 +995,7 @@ flowchart LR
     click urn__nixconf__onto__feature__ntfy href "../features/ntfy.md" "ntfy"
     click urn__nixconf__onto__feature__perf_monitor href "../features/perf-monitor.md" "perf-monitor"
     click urn__nixconf__onto__feature__rex href "../features/rex.md" "rex"
+    click urn__nixconf__onto__feature__romm href "../features/romm.md" "romm"
     click urn__nixconf__onto__feature__snapshot href "../features/snapshot.md" "snapshot"
     click urn__nixconf__onto__feature__ssh href "../features/ssh.md" "ssh"
     click urn__nixconf__onto__feature__tack href "../features/tack.md" "tack"
@@ -1088,7 +1115,7 @@ config = {
   monitoring.dashboards = { auth-security = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Authentication & Security"; }; backups = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Backups & Snapshots"; }; capacity-analytics = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Capacity, Right-Sizing & Operations"; }; containers = { enable = true; folder = "03 · Services"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Containers & OCI"; }; fleet-overview = { enable = true; folder = "00 · Overview"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Fleet Command Center"; }; host-hardware = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Host & Hardware"; }; ingress = { enable = true; folder = "02 · Infrastructure"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Ingress & Edge"; }; logs-explorer = { enable = true; folder = "01 · Investigate"; json = { /* 16 attrs: annotations, description, editable, fiscalYearStartMonth, graphTooltip, ... */ }; title = "Logs Explorer"; }; /* ... +10 more */ };
   monitoring.exporters = { blackbox = { enable = false; }; cadvisor = { dockerOnly = false; enable = true; }; extraBlocks = {}; process = { enable = true; }; unix = { collectors = [ /* 19 items */ ]; enable = true; setCollectors = []; textfileDirectory = "/var/lib/alloy/textfile"; }; };
   monitoring.extraGrafanaSettings = { users = { home_page = "/d/nixconf-fleet-overview"; }; };
-  monitoring.logs = { files = {}; journal = { enable = true; labels = {}; maxAge = "12h"; stages = []; units = [ /* 52 items */ ]; }; };
+  monitoring.logs = { files = {}; journal = { enable = true; labels = {}; maxAge = "12h"; stages = []; units = [ /* 57 items */ ]; }; };
   monitoring.rules = { authelia = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 1 items */ ]; }; authelia-logs = { backend = "logs"; enable = true; interval = "1m"; rules = [ /* 1 items */ ]; }; caddy = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 2 items */ ]; }; disk = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 2 items */ ]; }; host = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 3 items */ ]; }; nixconf-perf = { backend = "metrics"; enable = true; interval = "5m"; rules = [ /* 7 items */ ]; }; operations-recording = { backend = "logs"; enable = true; interval = "5m"; rules = [ /* 6 items */ ]; }; persistence = { backend = "metrics"; enable = true; interval = "1m"; rules = [ /* 1 items */ ]; }; /* ... +6 more */ };
 };
 ```
@@ -1204,10 +1231,10 @@ config = {
 ```nix
 # modules/implementations/impermanence.nix
 ...
-133: monitoring = lib.mkIf (config.monitoring.enable or false) {
-134: rules.persistence = {
-135: backend = "metrics";
-136: interval = "1m";
+134: monitoring = lib.mkIf (config.monitoring.enable or false) {
+135: rules.persistence = {
+136: backend = "metrics";
+137: interval = "1m";
 ...
 ```
 
@@ -1444,6 +1471,31 @@ config = {
 210: inherit config cfg;
 211: name = "rex";
 212: })
+...
+```
+
+</details>
+
+
+<details>
+<summary><code><a href="../features/romm.md">romm</a></code></summary>
+
+**Configures options**: `monitoring.dashboards`, `monitoring.exporters`, `monitoring.logs`, `monitoring.probes`, `monitoring.rules`, `monitoring.services`, `monitoring.watchedUnits`
+
+```nix
+# modules/features/romm.nix
+...
+450: (self.lib.monitoring.mkConfig {
+451: inherit config cfg;
+452: name = "romm";
+453: })
+...
+455: (lib.mkIf (config.monitoring.enable or false) {
+456: monitoring.exporters.cadvisor.enable = true;
+457: })
+458: ]);
+...
+456: monitoring.exporters.cadvisor.enable = true;
 ...
 ```
 

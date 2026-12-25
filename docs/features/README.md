@@ -8,7 +8,7 @@ Reusable system configurations, applications, desktop environments, development 
 
 - **Declared as**: `feature.<name>` in any flake-parts module under `modules/features/`
 - **Primitive definition**: [`primitives/feature/default.nix`](../../primitives/feature/default.nix)
-- **Instances**: 36
+- **Instances**: 37
 
 ## Option Schema (`feature.<name>`)
 
@@ -66,6 +66,7 @@ Smallest declaration in the repository, [`modules/features/fonts.nix`](../../mod
 | [`ntfy`](ntfy.md) | Self-hosted push notification server (ntfy) with declarative admin credentials, metrics, probes, and Alertmanager wiring. | [`ntfy`](../modules/ntfy.md) (module) | [`modules/features/ntfy.nix`](../../modules/features/ntfy.nix) | [More →](ntfy.md) |
 | [`perf-monitor`](perf-monitor.md) | Continuous Nixconf CI, Nix evaluation, binary cache latency, and cache-isolation monitoring exported to VictoriaMetrics and Grafana. | [`perf-monitor`](../modules/perf-monitor.md) (module) | [`modules/features/perf-monitor.nix`](../../modules/features/perf-monitor.nix) | [More →](perf-monitor.md) |
 | [`rex`](rex.md) | Rex persistent terminal multiplexer, login server with Tailscale Serve remote access, and CLI tooling. | [`rex`](../modules/rex.md) (module) | [`modules/features/rex.nix`](../../modules/features/rex.nix) | [More →](rex.md) |
+| [`romm`](romm.md) | Self-hosted retro game library manager, browser emulator (EmulatorJS), and cross-device save sync server via RomM. | [`romm`](../modules/romm.md) (module) | [`modules/features/romm.nix`](../../modules/features/romm.nix) | [More →](romm.md) |
 | [`snapshot`](snapshot.md) | Atomic local Btrfs read-only snapshots paired with deduplicated restic off-site host snapshots and manual CLI triggers. | [`snapshot`](../modules/snapshot.md) (module) | [`modules/features/snapshot.nix`](../../modules/features/snapshot.nix) | [More →](snapshot.md) |
 | [`ssh`](ssh.md) | OpenSSH server daemon hardening, authorized key distribution, and master SSH key agent shell. | [`ssh`](../modules/ssh.md) (module), [`master-ssh`](../devshells.md#master-ssh) (devShell) | [`modules/features/ssh.nix`](../../modules/features/ssh.nix) | [More →](ssh.md) |
 | [`tack`](tack.md) | Flake input pinning and lockfile orchestration tool. | [`tack`](../modules/tack.md) (module) | [`modules/features/tack.nix`](../../modules/features/tack.nix) | [More →](tack.md) |

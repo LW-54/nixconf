@@ -4,6 +4,7 @@
       isTest = config.testing.enable or false;
     in {
       services.uchiyomi-server.resources.tier = "media";
+      services.romm-server.resources.tier = "media";
       services.agy-remote-control.resources.tier = "agent";
 
       resources = {
@@ -32,7 +33,7 @@
         };
 
         tiers.media = {
-          description = "Isolated media and container stack (Uchiyomi, Suwayomi, FlareSolverr).";
+          description = "Isolated media and container stack (Uchiyomi, Suwayomi, FlareSolverr, RomM).";
           cpu.weight = 60;
           io.weight = 60;
           memory = {
@@ -164,6 +165,11 @@
             interval = "6h";
           };
           uchiyomi = {
+            maxSize = "250G";
+            warnPercent = 80;
+            interval = "6h";
+          };
+          romm = {
             maxSize = "250G";
             warnPercent = 80;
             interval = "6h";

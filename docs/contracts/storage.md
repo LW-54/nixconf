@@ -16,6 +16,7 @@ flowchart LR
     urn__nixconf__ast__module__copyparty["nixosModule/copyparty"]:::defaultNode
     urn__nixconf__ast__module__rclone["nixosModule/rclone"]:::defaultNode
     urn__nixconf__ast__module__restic["nixosModule/restic"]:::defaultNode
+    urn__nixconf__ast__module__romm["nixosModule/romm"]:::defaultNode
     urn__nixconf__ast__module__snapshot["nixosModule/snapshot"]:::defaultNode
     urn__nixconf__ast__module__uchiyomi["nixosModule/uchiyomi"]:::defaultNode
     urn__nixconf__ast__option__storage_activeSlices[/"storage.activeSlices"/]:::optNode
@@ -41,6 +42,7 @@ flowchart LR
     urn__nixconf__onto__contract__secrets{{"secrets"}}:::contractNode
     urn__nixconf__onto__contract__storage{{"storage"}}:::contractNode
     urn__nixconf__onto__feature__copyparty("copyparty"):::featureNode
+    urn__nixconf__onto__feature__romm("romm"):::featureNode
     urn__nixconf__onto__feature__snapshot("snapshot"):::featureNode
     urn__nixconf__onto__feature__uchiyomi("uchiyomi"):::featureNode
     urn__nixconf__onto__host__astrolabe(["astrolabe"]):::hostNode
@@ -65,6 +67,11 @@ flowchart LR
     urn__nixconf__ast__module__restic -.->|flowsTo| urn__nixconf__ast__module__cgroups
     urn__nixconf__ast__module__restic -.->|flowsTo| urn__nixconf__ast__module__rclone
     urn__nixconf__ast__module__restic -.->|writes| urn__nixconf__ast__option__storage_activeSlices
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__cgroups
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__rclone
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__restic
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__storage_enable
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__storage_mounts
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__cgroups
     urn__nixconf__ast__module__snapshot -.->|flowsTo| urn__nixconf__ast__module__rclone
     urn__nixconf__ast__module__snapshot -.->|writes| urn__nixconf__ast__option__storage_activeSlices
@@ -112,6 +119,14 @@ flowchart LR
     urn__nixconf__onto__feature__copyparty -.->|consumes| urn__nixconf__onto__contract__resources
     urn__nixconf__onto__feature__copyparty -.->|consumes| urn__nixconf__onto__contract__reverse_proxy
     urn__nixconf__onto__feature__copyparty -.->|consumes| urn__nixconf__onto__contract__storage
+    urn__nixconf__onto__feature__romm -->|outputs| urn__nixconf__ast__module__romm
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__backup
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__monitoring
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__persistence
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__resources
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__reverse_proxy
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__secrets
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__storage
     urn__nixconf__onto__feature__snapshot -->|outputs| urn__nixconf__ast__module__snapshot
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__persistence
@@ -129,6 +144,7 @@ flowchart LR
     urn__nixconf__onto__host__astrolabe -.->|consumes| urn__nixconf__onto__contract__resources
     urn__nixconf__onto__host__astrolabe -.->|consumes| urn__nixconf__onto__contract__reverse_proxy
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__copyparty
+    urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__romm
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__snapshot
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__uchiyomi
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__implementation__cgroups
@@ -168,6 +184,7 @@ flowchart LR
     click urn__nixconf__ast__module__copyparty href "../modules/copyparty.md" "copyparty"
     click urn__nixconf__ast__module__rclone href "../modules/rclone.md" "rclone"
     click urn__nixconf__ast__module__restic href "../modules/restic.md" "restic"
+    click urn__nixconf__ast__module__romm href "../modules/romm.md" "romm"
     click urn__nixconf__ast__module__snapshot href "../modules/snapshot.md" "snapshot"
     click urn__nixconf__ast__module__uchiyomi href "../modules/uchiyomi.md" "uchiyomi"
     click urn__nixconf__ast__option__storage_activeSlices href "storage.md" "storage.activeSlices"
@@ -193,6 +210,7 @@ flowchart LR
     click urn__nixconf__onto__contract__secrets href "secrets.md" "secrets"
     click urn__nixconf__onto__contract__storage href "storage.md" "storage"
     click urn__nixconf__onto__feature__copyparty href "../features/copyparty.md" "copyparty"
+    click urn__nixconf__onto__feature__romm href "../features/romm.md" "romm"
     click urn__nixconf__onto__feature__snapshot href "../features/snapshot.md" "snapshot"
     click urn__nixconf__onto__feature__uchiyomi href "../features/uchiyomi.md" "uchiyomi"
     click urn__nixconf__onto__host__astrolabe href "../hosts/astrolabe.md" "astrolabe"
@@ -349,6 +367,45 @@ Modules and instances configuring options under the `storage` contract capabilit
 296: vm.allowedFailedUnits = lib.optional cfg.storage.enable "copyparty-storage-prep.service";
 ...
 322: (self.lib.storage.mkConfig {inherit config cfg;})
+...
+```
+
+</details>
+
+
+<details>
+<summary><code><a href="../features/romm.md">romm</a></code></summary>
+
+**Configures options**: `storage.enable`, `storage.mounts`
+
+```nix
+# modules/features/romm.nix
+...
+76: if cfg.storage.enable && cfg.storage.mountPoint != null
+...
+77: then "${cfg.storage.mountPoint}/library"
+...
+133: description = "Timeout in seconds when inspecting compressed ROM archives over network storage.";
+...
+222: ++ lib.optional cfg.storage.enable "romm-storage-prep.service";
+...
+271: if cfg.storage.enable
+...
+310: ++ lib.optional cfg.storage.enable "d ${cfg.storage.mountPoint} 0755 root root -"
+...
+311: ++ lib.optionals (!cfg.storage.enable) [
+...
+346: slice=${lib.escapeShellArg cfg.storage.slice}
+...
+364: ++ lib.optional (c == "${backend}-romm" && cfg.storage.enable) "romm-storage-prep.service";
+...
+368: ++ lib.optional (c == "${backend}-romm" && cfg.storage.enable) "romm-storage-prep.service";
+...
+374: unitConfig.RequiresMountsFor = [cfg.storage.mountPoint];
+...
+393: !cfg.storage.enable
+...
+449: (self.lib.storage.mkConfig {inherit config cfg;})
 ...
 ```
 

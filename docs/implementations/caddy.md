@@ -28,6 +28,7 @@ flowchart LR
     urn__nixconf__ast__module__grafana["nixosModule/grafana"]:::defaultNode
     urn__nixconf__ast__module__impermanence["nixosModule/impermanence"]:::defaultNode
     urn__nixconf__ast__module__ntfy["nixosModule/ntfy"]:::defaultNode
+    urn__nixconf__ast__module__romm["nixosModule/romm"]:::defaultNode
     urn__nixconf__ast__module__ttyd["nixosModule/ttyd"]:::defaultNode
     urn__nixconf__ast__module__uchiyomi["nixosModule/uchiyomi"]:::defaultNode
     urn__nixconf__ast__module__vaultwarden["nixosModule/vaultwarden"]:::defaultNode
@@ -123,6 +124,7 @@ flowchart LR
     urn__nixconf__onto__feature__ntfy("ntfy"):::featureNode
     urn__nixconf__onto__feature__perf_monitor("perf-monitor"):::featureNode
     urn__nixconf__onto__feature__rex("rex"):::featureNode
+    urn__nixconf__onto__feature__romm("romm"):::featureNode
     urn__nixconf__onto__feature__snapshot("snapshot"):::featureNode
     urn__nixconf__onto__feature__ssh("ssh"):::featureNode
     urn__nixconf__onto__feature__tack("tack"):::featureNode
@@ -299,6 +301,22 @@ flowchart LR
     urn__nixconf__ast__module__ntfy -.->|writes| urn__nixconf__ast__option__resources_units
     urn__nixconf__ast__module__ntfy -.->|writes| urn__nixconf__ast__option__reverse_proxy_hosts
     urn__nixconf__ast__module__ntfy -.->|writes| urn__nixconf__ast__option__reverse_proxy_ports
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__caddy
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__cgroups
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__grafana
+    urn__nixconf__ast__module__romm -.->|flowsTo| urn__nixconf__ast__module__impermanence
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_dashboards
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_exporters
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_logs
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_probes
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_rules
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_services
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__monitoring_watchedUnits
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__persistence_directories
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__persistence_files
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__resources_units
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__reverse_proxy_hosts
+    urn__nixconf__ast__module__romm -.->|writes| urn__nixconf__ast__option__reverse_proxy_ports
     urn__nixconf__ast__module__ttyd -.->|flowsTo| urn__nixconf__ast__module__caddy
     urn__nixconf__ast__module__ttyd -.->|flowsTo| urn__nixconf__ast__module__cgroups
     urn__nixconf__ast__module__ttyd -.->|flowsTo| urn__nixconf__ast__module__grafana
@@ -503,6 +521,7 @@ flowchart LR
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__grafana
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__impermanence
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__ntfy
+    urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__romm
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__ttyd
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__uchiyomi
     urn__nixconf__eval__configuration__astrolabe -->|imports| urn__nixconf__ast__module__vaultwarden
@@ -613,6 +632,11 @@ flowchart LR
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__persistence
     urn__nixconf__onto__feature__rex -.->|consumes| urn__nixconf__onto__contract__resources
+    urn__nixconf__onto__feature__romm -->|outputs| urn__nixconf__ast__module__romm
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__monitoring
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__persistence
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__resources
+    urn__nixconf__onto__feature__romm -.->|consumes| urn__nixconf__onto__contract__reverse_proxy
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__monitoring
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__persistence
     urn__nixconf__onto__feature__snapshot -.->|consumes| urn__nixconf__onto__contract__resources
@@ -662,6 +686,7 @@ flowchart LR
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ntfy
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__perf_monitor
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__rex
+    urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__romm
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__snapshot
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__ssh
     urn__nixconf__onto__host__astrolabe -->|imports| urn__nixconf__onto__feature__tack
@@ -761,6 +786,7 @@ flowchart LR
     click urn__nixconf__ast__module__grafana href "../modules/grafana.md" "grafana"
     click urn__nixconf__ast__module__impermanence href "../modules/impermanence.md" "impermanence"
     click urn__nixconf__ast__module__ntfy href "../modules/ntfy.md" "ntfy"
+    click urn__nixconf__ast__module__romm href "../modules/romm.md" "romm"
     click urn__nixconf__ast__module__ttyd href "../modules/ttyd.md" "ttyd"
     click urn__nixconf__ast__module__uchiyomi href "../modules/uchiyomi.md" "uchiyomi"
     click urn__nixconf__ast__module__vaultwarden href "../modules/vaultwarden.md" "vaultwarden"
@@ -856,6 +882,7 @@ flowchart LR
     click urn__nixconf__onto__feature__ntfy href "../features/ntfy.md" "ntfy"
     click urn__nixconf__onto__feature__perf_monitor href "../features/perf-monitor.md" "perf-monitor"
     click urn__nixconf__onto__feature__rex href "../features/rex.md" "rex"
+    click urn__nixconf__onto__feature__romm href "../features/romm.md" "romm"
     click urn__nixconf__onto__feature__snapshot href "../features/snapshot.md" "snapshot"
     click urn__nixconf__onto__feature__ssh href "../features/ssh.md" "ssh"
     click urn__nixconf__onto__feature__tack href "../features/tack.md" "tack"

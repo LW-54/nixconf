@@ -59,7 +59,7 @@
       systemPersistence = {
         ${systemRoot} = {
           hideMounts = true;
-          directories = builtins.filter (entry: !(builtins.elem (entryPath entry) managedVolumeMountPoints)) (
+          directories = lib.unique (builtins.filter (entry: !(builtins.elem (entryPath entry) managedVolumeMountPoints)) (
             [
               "/etc/nixos"
               "/var/log"
@@ -72,12 +72,13 @@
               }
             ]
             ++ cfg.directories
-          );
-          files =
+          ));
+          files = lib.unique (
             [
               "/etc/machine-id"
             ]
-            ++ cfg.files;
+            ++ cfg.files
+          );
         };
       };
       persistedDirectories = map entryPath systemPersistence.${systemRoot}.directories;

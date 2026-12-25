@@ -59,6 +59,7 @@ Every NixOS module exported on `flake.nixosModules`.
 | [`restic`](restic.md) | implementation [`restic`](../implementations/restic.md) | Multi-provider restic backup implementation backed by rclone storage slices, per-provider schedules/retention, and boot-time most-recent auto-restore. | [More →](restic.md) |
 | [`reverse-proxy`](reverse-proxy.md) | contract [`reverse-proxy`](../contracts/reverse-proxy.md) | Declarative HTTP/TLS reverse proxy virtual host ingress and routing management. | [More →](reverse-proxy.md) |
 | [`rex`](rex.md) | feature [`rex`](../features/rex.md) | Rex persistent terminal multiplexer, login server with Tailscale Serve remote access, and CLI tooling. | [More →](rex.md) |
+| [`romm`](romm.md) | feature [`romm`](../features/romm.md) | Self-hosted retro game library manager, browser emulator (EmulatorJS), and cross-device save sync server via RomM. | [More →](romm.md) |
 | [`secrets`](secrets.md) | contract [`secrets`](../contracts/secrets.md) | Declarative encrypted secrets provisioning, filesystem mounting, and permission management. | [More →](secrets.md) |
 | [`snapshot`](snapshot.md) | feature [`snapshot`](../features/snapshot.md) | Atomic local Btrfs read-only snapshots paired with deduplicated restic off-site host snapshots and manual CLI triggers. | [More →](snapshot.md) |
 | [`sops`](sops.md) | implementation [`sops`](../implementations/sops.md) | Declarative encrypted secrets provisioning using SOPS and age keys. | [More →](sops.md) |
